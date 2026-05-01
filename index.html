@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentHub Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <!-- TOP BAR -->
+  <header class="fixed top-0 left-0 right-0 h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-6 z-20">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">A</div>
+      <span class="font-bold text-lg">AgentHub</span>
+    </div>
+    <button id="theme-toggle" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Toggle dark mode">
+      <span class="dark:hidden">🌙</span>
+      <span class="hidden dark:inline">☀️</span>
+    </button>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="fixed top-16 left-0 bottom-0 w-60 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 p-4 overflow-y-auto">
+    <ul class="space-y-1">
+      <li><a href="#dashboard" data-section="dashboard" class="nav-link block px-3 py-2 rounded-lg font-medium">Dashboard</a></li>
+      <li><a href="#users" data-section="users" class="nav-link block px-3 py-2 rounded-lg font-medium">User Management</a></li>
+      <li><a href="#agents" data-section="agents" class="nav-link block px-3 py-2 rounded-lg font-medium">Agent Management</a></li>
+      <li><a href="#skills" data-section="skills" class="nav-link block px-3 py-2 rounded-lg font-medium">Skills</a></li>
+      <li><a href="#contracts" data-section="contracts" class="nav-link block px-3 py-2 rounded-lg font-medium">Agent Contracts</a></li>
+      <li><a href="#errors" data-section="errors" class="nav-link block px-3 py-2 rounded-lg font-medium">Error Log</a></li>
+    </ul>
+  </nav>
+
+  <main class="ml-60 mt-16 p-8">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboard" class="panel-section">
+      <h2 class="text-2xl font-bold mb-6">Dashboard</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 border-l-4 border-l-emerald-500">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-2xl">💰</span>
+            <span class="text-sm text-slate-500 dark:text-slate-400">Total Revenue (this month)</span>
+          </div>
+          <div class="text-3xl font-bold">$48,920</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 border-l-4 border-l-amber-500">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-2xl">🏷️</span>
+            <span class="text-sm text-slate-500 dark:text-slate-400">Discount & Coupon Losses</span>
+          </div>
+          <div class="text-3xl font-bold">$3,450</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 border-l-4 border-l-blue-500">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-2xl">🤖</span>
+            <span class="text-sm text-slate-500 dark:text-slate-400">Active Agents</span>
+          </div>
+          <div class="text-3xl font-bold">127</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 border-l-4 border-l-rose-500">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-2xl">⚠️</span>
+            <span class="text-sm text-slate-500 dark:text-slate-400">Failing Agents</span>
+          </div>
+          <div class="text-3xl font-bold">8</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-800 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 h-80 flex items-center justify-center">
+        <span class="text-slate-400 dark:text-slate-500 font-medium">Weekly activity chart</span>
+      </div>
+    </section>
+
+    <!-- ============ USER MANAGEMENT ============ -->
+    <section id="users" class="panel-section hidden">
+      <h2 class="text-2xl font-bold mb-6">User Management</h2>
+
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-slate-100 dark:bg-slate-700 text-sm">
+            <tr>
+              <th class="px-6 py-3">Name</th>
+              <th class="px-6 py-3">Email</th>
+              <th class="px-6 py-3">Plan</th>
+              <th class="px-6 py-3">Status</th>
+              <th class="px-6 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+            <tr>
+              <td class="px-6 py-4 font-medium">Sarah Chen</td>
+              <td class="px-6 py-4 text-slate-500 dark:text-slate-400">sarah@acme.com</td>
+              <td class="px-6 py-4">Pro</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">Active</span></td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="user-modal-1" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium">Marcus Lee</td>
+              <td class="px-6 py-4 text-slate-500 dark:text-slate-400">marcus@techflow.io</td>
+              <td class="px-6 py-4">Enterprise</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">Active</span></td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="user-modal-2" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium">Priya Patel</td>
+              <td class="px-6 py-4 text-slate-500 dark:text-slate-400">priya@datadyne.com</td>
+              <td class="px-6 py-4">Starter</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300">Suspended</span></td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="user-modal-3" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium">Jordan Smith</td>
+              <td class="px-6 py-4 text-slate-500 dark:text-slate-400">jordan@quickbook.co</td>
+              <td class="px-6 py-4">Pro</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">Active</span></td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="user-modal-4" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium">Elena Rodriguez</td>
+              <td class="px-6 py-4 text-slate-500 dark:text-slate-400">elena@nexus.dev</td>
+              <td class="px-6 py-4">Enterprise</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">Active</span></td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="user-modal-5" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ AGENT MANAGEMENT ============ -->
+    <section id="agents" class="panel-section hidden">
+      <h2 class="text-2xl font-bold mb-6">Agent Management</h2>
+
+      <div class="space-y-4">
+        <!-- Agent 1 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button data-collapse-toggle="skills-1" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center transition-transform">▶</button>
+              <div>
+                <h3 class="font-bold">SupportBot</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Owner: Acme Corp</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 relative">
+              <span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">Active</span>
+              <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+              <div data-dropdown-menu class="hidden absolute right-0 top-10 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                <button data-modal-open="agent-modal-1" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Configure</button>
+                <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div id="skills-1" class="hidden mt-4 pl-12">
+            <p class="text-xs uppercase text-slate-500 mb-2">Skills</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Web Browsing</span>
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Email Reading</span>
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Calendar</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Agent 2 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button data-collapse-toggle="skills-2" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center transition-transform">▶</button>
+              <div>
+                <h3 class="font-bold">SalesGenie</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Owner: TechFlow Inc</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 relative">
+              <span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">Active</span>
+              <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+              <div data-dropdown-menu class="hidden absolute right-0 top-10 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                <button data-modal-open="agent-modal-2" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Configure</button>
+                <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div id="skills-2" class="hidden mt-4 pl-12">
+            <p class="text-xs uppercase text-slate-500 mb-2">Skills</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">CRM Access</span>
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Email Reading</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Agent 3 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button data-collapse-toggle="skills-3" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center transition-transform">▶</button>
+              <div>
+                <h3 class="font-bold">DataMiner</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Owner: DataDyne LLC</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 relative">
+              <span class="px-2 py-1 text-xs rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300">Failing</span>
+              <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+              <div data-dropdown-menu class="hidden absolute right-0 top-10 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                <button data-modal-open="agent-modal-3" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Configure</button>
+                <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div id="skills-3" class="hidden mt-4 pl-12">
+            <p class="text-xs uppercase text-slate-500 mb-2">Skills</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Document Reading</span>
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Web Browsing</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Agent 4 -->
+        <article class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button data-collapse-toggle="skills-4" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center transition-transform">▶</button>
+              <div>
+                <h3 class="font-bold">SchedulerPro</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Owner: QuickBook Co</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 relative">
+              <span class="px-2 py-1 text-xs rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">Inactive</span>
+              <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+              <div data-dropdown-menu class="hidden absolute right-0 top-10 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                <button data-modal-open="agent-modal-4" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Configure</button>
+                <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div id="skills-4" class="hidden mt-4 pl-12">
+            <p class="text-xs uppercase text-slate-500 mb-2">Skills</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Calendar</span>
+              <span class="px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Email Reading</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="panel-section hidden">
+      <h2 class="text-2xl font-bold mb-2">Skills</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-2xl">A <strong>skill</strong> is a capability you can attach to an agent — like giving a worker a tool. Examples: browsing the web, reading email, or accessing a calendar. Each agent can be equipped with one or more skills.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 relative">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold">Web Browsing</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Allows the agent to browse and retrieve information from the public web.</p>
+              <p class="text-xs mt-3 text-slate-400">Enabled on <strong class="text-slate-700 dark:text-slate-200">84 agents</strong></p>
+            </div>
+            <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+            <div data-dropdown-menu class="hidden absolute right-4 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+              <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+              <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 relative">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold">Email Reading</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Read and parse emails from connected mailboxes.</p>
+              <p class="text-xs mt-3 text-slate-400">Enabled on <strong class="text-slate-700 dark:text-slate-200">62 agents</strong></p>
+            </div>
+            <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+            <div data-dropdown-menu class="hidden absolute right-4 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+              <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+              <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 relative">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold">Calendar</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Read, create, and update calendar events.</p>
+              <p class="text-xs mt-3 text-slate-400">Enabled on <strong class="text-slate-700 dark:text-slate-200">47 agents</strong></p>
+            </div>
+            <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+            <div data-dropdown-menu class="hidden absolute right-4 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+              <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+              <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 relative">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold">Document Reading</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Parse and extract content from PDFs, Word docs, and spreadsheets.</p>
+              <p class="text-xs mt-3 text-slate-400">Enabled on <strong class="text-slate-700 dark:text-slate-200">71 agents</strong></p>
+            </div>
+            <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+            <div data-dropdown-menu class="hidden absolute right-4 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+              <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+              <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 relative">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold">CRM Access</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Read and update records in connected CRM systems.</p>
+              <p class="text-xs mt-3 text-slate-400">Enabled on <strong class="text-slate-700 dark:text-slate-200">29 agents</strong></p>
+            </div>
+            <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+            <div data-dropdown-menu class="hidden absolute right-4 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+              <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+              <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AGENT CONTRACTS ============ -->
+    <section id="contracts" class="panel-section hidden">
+      <h2 class="text-2xl font-bold mb-6">Agent Contracts</h2>
+
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-slate-100 dark:bg-slate-700 text-sm">
+            <tr>
+              <th class="px-6 py-3">Client</th>
+              <th class="px-6 py-3">Agent</th>
+              <th class="px-6 py-3">Skills</th>
+              <th class="px-6 py-3">Dates</th>
+              <th class="px-6 py-3">Amount</th>
+              <th class="px-6 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+            <tr>
+              <td class="px-6 py-4 font-medium">Acme Corp</td>
+              <td class="px-6 py-4">SupportBot</td>
+              <td class="px-6 py-4 text-sm">Web Browsing, Email Reading, Calendar</td>
+              <td class="px-6 py-4 text-sm">2026-01-15 → 2027-01-15</td>
+              <td class="px-6 py-4 font-semibold">$12,400</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="contract-modal-1" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium">TechFlow Inc</td>
+              <td class="px-6 py-4">SalesGenie</td>
+              <td class="px-6 py-4 text-sm">CRM Access, Email Reading</td>
+              <td class="px-6 py-4 text-sm">2026-02-01 → 2026-08-01</td>
+              <td class="px-6 py-4 font-semibold">$8,750</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="contract-modal-2" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium">DataDyne LLC</td>
+              <td class="px-6 py-4">DataMiner</td>
+              <td class="px-6 py-4 text-sm">Document Reading, Web Browsing</td>
+              <td class="px-6 py-4 text-sm">2025-11-01 → 2026-11-01</td>
+              <td class="px-6 py-4 font-semibold">$15,200</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="contract-modal-3" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium">QuickBook Co</td>
+              <td class="px-6 py-4">SchedulerPro</td>
+              <td class="px-6 py-4 text-sm">Calendar, Email Reading</td>
+              <td class="px-6 py-4 text-sm">2026-03-10 → 2026-09-10</td>
+              <td class="px-6 py-4 font-semibold">$4,500</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-40 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="contract-modal-4" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-700">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ ERROR LOG ============ -->
+    <section id="errors" class="panel-section hidden">
+      <h2 class="text-2xl font-bold mb-6">Error Log</h2>
+
+      <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-slate-100 dark:bg-slate-700 text-sm">
+            <tr>
+              <th class="px-6 py-3">Timestamp</th>
+              <th class="px-6 py-3">Agent</th>
+              <th class="px-6 py-3">Type</th>
+              <th class="px-6 py-3">Description</th>
+              <th class="px-6 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-sm">
+            <tr>
+              <td class="px-6 py-4">2026-04-30 14:22</td>
+              <td class="px-6 py-4 font-medium">DataMiner</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300">Critical</span></td>
+              <td class="px-6 py-4">Failed to parse PDF: corrupt file structure</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-44 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="error-modal-1" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Mark as resolved</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4">2026-04-30 11:08</td>
+              <td class="px-6 py-4 font-medium">SupportBot</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300">Warning</span></td>
+              <td class="px-6 py-4">Rate limit hit on email API</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-44 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="error-modal-2" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Mark as resolved</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4">2026-04-29 22:45</td>
+              <td class="px-6 py-4 font-medium">DataMiner</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300">Critical</span></td>
+              <td class="px-6 py-4">Connection timeout on web request</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-44 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="error-modal-3" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Mark as resolved</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4">2026-04-29 16:30</td>
+              <td class="px-6 py-4 font-medium">SalesGenie</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">Info</span></td>
+              <td class="px-6 py-4">CRM sync delayed by 30 seconds</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-44 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="error-modal-4" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Mark as resolved</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4">2026-04-29 09:15</td>
+              <td class="px-6 py-4 font-medium">SchedulerPro</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300">Error</span></td>
+              <td class="px-6 py-4">Calendar event creation failed: invalid timezone</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-44 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="error-modal-5" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Mark as resolved</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4">2026-04-28 18:50</td>
+              <td class="px-6 py-4 font-medium">SupportBot</td>
+              <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300">Warning</span></td>
+              <td class="px-6 py-4">Slow response from external API</td>
+              <td class="px-6 py-4 text-right relative">
+                <button data-dropdown-trigger class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                <div data-dropdown-menu class="hidden absolute right-6 top-12 w-44 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-10">
+                  <button data-modal-open="error-modal-6" class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">View detail</button>
+                  <button class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700">Mark as resolved</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ MODALS ============ -->
+  <!-- User modals -->
+  <div id="user-modal-1" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">User Detail</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <dl class="space-y-2 text-sm">
+        <div><dt class="font-semibold inline">Name:</dt> Sarah Chen</div>
+        <div><dt class="font-semibold inline">Email:</dt> sarah@acme.com</div>
+        <div><dt class="font-semibold inline">Plan:</dt> Pro</div>
+        <div><dt class="font-semibold inline">Status:</dt> Active</div>
+        <div><dt class="font-semibold inline">Joined:</dt> 2025-08-12</div>
+        <div><dt class="font-semibold inline">Agents owned:</dt> SupportBot</div>
+      </dl>
+    </div>
+  </div>
+  <div id="user-modal-2" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">User Detail</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <dl class="space-y-2 text-sm">
+        <div><dt class="font-semibold inline">Name:</dt> Marcus Lee</div>
+        <div><dt class="font-semibold inline">Email:</dt> marcus@techflow.io</div>
+        <div><dt class="font-semibold inline">Plan:</dt> Enterprise</div>
+        <div><dt class="font-semibold inline">Status:</dt> Active</div>
+        <div><dt class="font-semibold inline">Joined:</dt> 2025-03-04</div>
+        <div><dt class="font-semibold inline">Agents owned:</dt> SalesGenie</div>
+      </dl>
+    </div>
+  </div>
+  <div id="user-modal-3" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">User Detail</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <dl class="space-y-2 text-sm">
+        <div><dt class="font-semibold inline">Name:</dt> Priya Patel</div>
+        <div><dt class="font-semibold inline">Email:</dt> priya@datadyne.com</div>
+        <div><dt class="font-semibold inline">Plan:</dt> Starter</div>
+        <div><dt class="font-semibold inline">Status:</dt> Suspended</div>
+        <div><dt class="font-semibold inline">Joined:</dt> 2026-01-22</div>
+        <div><dt class="font-semibold inline">Agents owned:</dt> DataMiner</div>
+      </dl>
+    </div>
+  </div>
+  <div id="user-modal-4" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">User Detail</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <dl class="space-y-2 text-sm">
+        <div><dt class="font-semibold inline">Name:</dt> Jordan Smith</div>
+        <div><dt class="font-semibold inline">Email:</dt> jordan@quickbook.co</div>
+        <div><dt class="font-semibold inline">Plan:</dt> Pro</div>
+        <div><dt class="font-semibold inline">Status:</dt> Active</div>
+        <div><dt class="font-semibold inline">Joined:</dt> 2025-12-09</div>
+        <div><dt class="font-semibold inline">Agents owned:</dt> SchedulerPro</div>
+      </dl>
+    </div>
+  </div>
+  <div id="user-modal-5" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">User Detail</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <dl class="space-y-2 text-sm">
+        <div><dt class="font-semibold inline">Name:</dt> Elena Rodriguez</div>
+        <div><dt class="font-semibold inline">Email:</dt> elena@nexus.dev</div>
+        <div><dt class="font-semibold inline">Plan:</dt> Enterprise</div>
+        <div><dt class="font-semibold inline">Status:</dt> Active</div>
+        <div><dt class="font-semibold inline">Joined:</dt> 2024-11-30</div>
+        <div><dt class="font-semibold inline">Agents owned:</dt> 3 agents</div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Agent Configure modals -->
+  <div id="agent-modal-1" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Configure SupportBot</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <label class="block text-sm font-medium mb-2">System prompt</label>
+      <textarea class="w-full h-40 p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm">You are SupportBot, a helpful customer support assistant for Acme Corp. Always greet politely and resolve tickets efficiently.</textarea>
+    </div>
+  </div>
+  <div id="agent-modal-2" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Configure SalesGenie</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <label class="block text-sm font-medium mb-2">System prompt</label>
+      <textarea class="w-full h-40 p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm">You are SalesGenie, an outbound sales assistant. Qualify leads, schedule demos, and update the CRM.</textarea>
+    </div>
+  </div>
+  <div id="agent-modal-3" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Configure DataMiner</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <label class="block text-sm font-medium mb-2">System prompt</label>
+      <textarea class="w-full h-40 p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm">You are DataMiner. Extract structured data from documents and surface key insights for the analytics team.</textarea>
+    </div>
+  </div>
+  <div id="agent-modal-4" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Configure SchedulerPro</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <label class="block text-sm font-medium mb-2">System prompt</label>
+      <textarea class="w-full h-40 p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm">You are SchedulerPro. Coordinate calendars, schedule meetings, and resolve conflicts politely.</textarea>
+    </div>
+  </div>
+
+  <!-- Contract modals -->
+  <div id="contract-modal-1" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Acme Corp — SupportBot</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <p class="text-sm mb-3">Contract: 2026-01-15 → 2027-01-15</p>
+      <ul class="space-y-2 text-sm border-t border-slate-200 dark:border-slate-700 pt-3">
+        <li class="flex justify-between"><span>Web Browsing</span><span>$4,200</span></li>
+        <li class="flex justify-between"><span>Email Reading</span><span>$3,800</span></li>
+        <li class="flex justify-between"><span>Calendar</span><span>$4,400</span></li>
+        <li class="flex justify-between font-bold border-t border-slate-200 dark:border-slate-700 pt-2"><span>Total</span><span>$12,400</span></li>
+      </ul>
+    </div>
+  </div>
+  <div id="contract-modal-2" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">TechFlow Inc — SalesGenie</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <p class="text-sm mb-3">Contract: 2026-02-01 → 2026-08-01</p>
+      <ul class="space-y-2 text-sm border-t border-slate-200 dark:border-slate-700 pt-3">
+        <li class="flex justify-between"><span>CRM Access</span><span>$5,000</span></li>
+        <li class="flex justify-between"><span>Email Reading</span><span>$3,750</span></li>
+        <li class="flex justify-between font-bold border-t border-slate-200 dark:border-slate-700 pt-2"><span>Total</span><span>$8,750</span></li>
+      </ul>
+    </div>
+  </div>
+  <div id="contract-modal-3" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">DataDyne LLC — DataMiner</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <p class="text-sm mb-3">Contract: 2025-11-01 → 2026-11-01</p>
+      <ul class="space-y-2 text-sm border-t border-slate-200 dark:border-slate-700 pt-3">
+        <li class="flex justify-between"><span>Document Reading</span><span>$9,000</span></li>
+        <li class="flex justify-between"><span>Web Browsing</span><span>$6,200</span></li>
+        <li class="flex justify-between font-bold border-t border-slate-200 dark:border-slate-700 pt-2"><span>Total</span><span>$15,200</span></li>
+      </ul>
+    </div>
+  </div>
+  <div id="contract-modal-4" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">QuickBook Co — SchedulerPro</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <p class="text-sm mb-3">Contract: 2026-03-10 → 2026-09-10</p>
+      <ul class="space-y-2 text-sm border-t border-slate-200 dark:border-slate-700 pt-3">
+        <li class="flex justify-between"><span>Calendar</span><span>$2,700</span></li>
+        <li class="flex justify-between"><span>Email Reading</span><span>$1,800</span></li>
+        <li class="flex justify-between font-bold border-t border-slate-200 dark:border-slate-700 pt-2"><span>Total</span><span>$4,500</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Error modals -->
+  <div id="error-modal-1" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Error Detail — DataMiner</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <pre class="text-xs bg-slate-100 dark:bg-slate-900 p-4 rounded-lg overflow-x-auto">CriticalError: Failed to parse PDF
+  at DocumentReader.parse (skills/document.js:142)
+  at DataMiner.execute (agents/dataminer.js:88)
+  at runAgent (core/runner.js:55)
+  caused by: Corrupt xref table at offset 0x4F2A</pre>
+    </div>
+  </div>
+  <div id="error-modal-2" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Error Detail — SupportBot</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <pre class="text-xs bg-slate-100 dark:bg-slate-900 p-4 rounded-lg overflow-x-auto">Warning: Rate limit reached
+  Endpoint: /api/v2/messages
+  Retry-After: 60s
+  Backoff strategy applied automatically</pre>
+    </div>
+  </div>
+  <div id="error-modal-3" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Error Detail — DataMiner</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <pre class="text-xs bg-slate-100 dark:bg-slate-900 p-4 rounded-lg overflow-x-auto">CriticalError: Connection timeout after 30000ms
+  at HttpClient.request (skills/web.js:67)
+  at WebBrowser.fetch (skills/web.js:29)
+  Target: https://reports.example.com/q4</pre>
+    </div>
+  </div>
+  <div id="error-modal-4" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Info — SalesGenie</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <pre class="text-xs bg-slate-100 dark:bg-slate-900 p-4 rounded-lg overflow-x-auto">Info: CRM sync delayed
+  Reason: queue depth 142 jobs
+  Resolved automatically after 30s</pre>
+    </div>
+  </div>
+  <div id="error-modal-5" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Error Detail — SchedulerPro</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <pre class="text-xs bg-slate-100 dark:bg-slate-900 p-4 rounded-lg overflow-x-auto">Error: Calendar event creation failed
+  at CalendarSkill.create (skills/calendar.js:201)
+  Reason: Invalid timezone "EST/Pacific"
+  Expected IANA tz format (e.g. "America/New_York")</pre>
+    </div>
+  </div>
+  <div id="error-modal-6" data-modal class="hidden fixed inset-0 bg-black/50 z-30 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold">Warning — SupportBot</h3>
+        <button data-modal-close class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700">✕</button>
+      </div>
+      <pre class="text-xs bg-slate-100 dark:bg-slate-900 p-4 rounded-lg overflow-x-auto">Warning: Slow response from external API
+  Endpoint: /v1/tickets
+  Latency: 4.2s (threshold 2s)
+  No automatic action taken</pre>
+    </div>
+  </div>
+
+  <script>
+    // ===== Section navigation =====
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.panel-section');
+    const activeClasses = ['bg-blue-100', 'dark:bg-blue-900', 'text-blue-700', 'dark:text-blue-300'];
+
+    function showSection(sectionId) {
+      sections.forEach(s => s.classList.toggle('hidden', s.id !== sectionId));
+      navLinks.forEach(l => {
+        if (l.dataset.section === sectionId) l.classList.add(...activeClasses);
+        else l.classList.remove(...activeClasses);
+      });
+    }
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        showSection(link.dataset.section);
+      });
+    });
+    showSection('dashboard');
+
+    // ===== Dark mode toggle =====
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // ===== Action dropdowns =====
+    let openDropdown = null;
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-dropdown-trigger]');
+      if (trigger) {
+        e.stopPropagation();
+        const menu = trigger.nextElementSibling;
+        if (openDropdown && openDropdown !== menu) openDropdown.classList.add('hidden');
+        menu.classList.toggle('hidden');
+        openDropdown = menu.classList.contains('hidden') ? null : menu;
+        return;
+      }
+      if (openDropdown && !e.target.closest('[data-dropdown-menu]')) {
+        openDropdown.classList.add('hidden');
+        openDropdown = null;
+      }
+    });
+
+    // ===== Modals =====
+    document.addEventListener('click', (e) => {
+      const opener = e.target.closest('[data-modal-open]');
+      if (opener) {
+        const modal = document.getElementById(opener.dataset.modalOpen);
+        if (modal) modal.classList.remove('hidden');
+        return;
+      }
+      const closer = e.target.closest('[data-modal-close]');
+      if (closer) {
+        closer.closest('[data-modal]').classList.add('hidden');
+        return;
+      }
+      // Backdrop click
+      if (e.target.matches('[data-modal]')) {
+        e.target.classList.add('hidden');
+      }
+    });
+
+    // ===== Collapsible agent skills =====
+    document.querySelectorAll('[data-collapse-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.collapseToggle);
+        target.classList.toggle('hidden');
+        btn.style.transform = target.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(90deg)';
+      });
+    });
+  </script>
+</body>
+</html>
